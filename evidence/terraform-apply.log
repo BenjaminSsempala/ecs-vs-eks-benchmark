@@ -1,0 +1,439 @@
+module.ecs_frontend.aws_iam_role.task_exec[0]: Creating...
+module.ecs_frontend.aws_iam_policy.task_exec[0]: Creating...
+aws_db_parameter_group.postgres: Creating...
+aws_ecr_repository.app["frontend"]: Creating...
+module.eks.aws_iam_role.this[0]: Creating...
+module.eks.aws_cloudwatch_log_group.this[0]: Creating...
+module.ecs_backend.aws_iam_role.task_exec[0]: Creating...
+module.vpc.aws_vpc.this[0]: Creating...
+aws_ecr_repository.app["backend"]: Creating...
+module.ecs_cluster.aws_ecs_cluster.this[0]: Creating...
+aws_ecr_repository.app["backend"]: Creation complete after 2s [id=shopnow-lab/backend]
+module.lb_controller_irsa.aws_iam_policy.this[0]: Creating...
+aws_ecr_repository.app["frontend"]: Creation complete after 2s [id=shopnow-lab/frontend]
+module.ecs_frontend.module.container_definition["frontend"].aws_cloudwatch_log_group.this[0]: Creating...
+module.eks.aws_cloudwatch_log_group.this[0]: Creation complete after 2s [id=/aws/eks/shopnow-lab/cluster]
+module.ecs_frontend.aws_iam_policy.task_exec[0]: Creation complete after 2s [id=arn:aws:iam::ACCOUNT:policy/frontend-task-exec-5f31911bc9a0be8a8fc6656c95]
+module.eks.aws_iam_role.this[0]: Creation complete after 3s [id=shopnow-lab-cluster-107cbed2dfbfdd10d7e95f2d09]
+module.ecs_frontend.aws_iam_role.task_exec[0]: Creation complete after 3s [id=frontend-task-exec-a345f86b71c92076ec15936f9b]
+aws_db_parameter_group.postgres: Creation complete after 3s [id=shopnow-lab-postgres18]
+module.ecs_frontend.aws_iam_role_policy_attachment.task_exec[0]: Creating...
+module.eks.aws_iam_role_policy_attachment.this["AmazonEKSClusterPolicy"]: Creating...
+module.eks.module.kms.data.aws_iam_policy_document.this[0]: Reading...
+module.eks.module.kms.data.aws_iam_policy_document.this[0]: Read complete after 0s [id=4266135868]
+module.eks.module.kms.aws_kms_key.this[0]: Creating...
+module.ecs_backend.aws_iam_role.task_exec[0]: Creation complete after 3s [id=backend-task-exec-0e11236ad822b5d7d71700d0d7]
+module.lb_controller_irsa.aws_iam_policy.this[0]: Creation complete after 1s [id=arn:aws:iam::ACCOUNT:policy/AWS_Load_Balancer_Controller-be307fecf558d0dc1c6f6af683]
+module.eks.aws_iam_role_policy_attachment.this["AmazonEKSClusterPolicy"]: Creation complete after 0s [id=shopnow-lab-cluster-107cbed2dfbfdd10d7e95f2d09/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.ecs_frontend.aws_iam_role_policy_attachment.task_exec[0]: Creation complete after 0s [id=frontend-task-exec-a345f86b71c92076ec15936f9b/arn:aws:iam::ACCOUNT:policy/frontend-task-exec-5f31911bc9a0be8a8fc6656c95]
+module.ecs_frontend.module.container_definition["frontend"].aws_cloudwatch_log_group.this[0]: Creation complete after 2s [id=/aws/ecs/frontend/frontend]
+module.ecs_frontend.aws_ecs_task_definition.this[0]: Creating...
+module.ecs_frontend.aws_ecs_task_definition.this[0]: Creation complete after 0s [id=shopnow-lab-frontend]
+module.vpc.aws_vpc.this[0]: Creation complete after 6s [id=vpc-035c419f5a211f253]
+aws_service_discovery_private_dns_namespace.ecs: Creating...
+module.vpc.aws_default_route_table.default[0]: Creating...
+module.vpc.aws_default_security_group.this[0]: Creating...
+aws_security_group.ecs_tasks: Creating...
+module.vpc.aws_internet_gateway.this[0]: Creating...
+module.vpc.aws_route_table.public[0]: Creating...
+aws_security_group.data: Creating...
+module.vpc.aws_default_network_acl.this[0]: Creating...
+module.vpc.aws_default_route_table.default[0]: Creation complete after 2s [id=rtb-08f7cfda3289587e1]
+module.vpc.aws_subnet.private[0]: Creating...
+module.vpc.aws_internet_gateway.this[0]: Creation complete after 2s [id=igw-05dc6cebad24010bb]
+module.vpc.aws_subnet.private[1]: Creating...
+module.vpc.aws_route_table.public[0]: Creation complete after 3s [id=rtb-0c617be8035066c43]
+module.vpc.aws_route_table.private[0]: Creating...
+module.vpc.aws_subnet.private[0]: Creation complete after 1s [id=subnet-0cb1449173c625c8f]
+module.vpc.aws_subnet.public[1]: Creating...
+module.vpc.aws_subnet.private[1]: Creation complete after 2s [id=subnet-0093cf86f1296e178]
+module.vpc.aws_subnet.public[0]: Creating...
+module.vpc.aws_default_security_group.this[0]: Creation complete after 4s [id=sg-01ceafba7c0232fe9]
+module.ecs_alb.aws_lb_target_group.this["frontend"]: Creating...
+module.vpc.aws_route_table.private[0]: Creation complete after 1s [id=rtb-0195eae8ce4ea9ece]
+module.ecs_alb.aws_security_group.this[0]: Creating...
+module.ecs_cluster.aws_ecs_cluster.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_default_network_acl.this[0]: Creation complete after 4s [id=acl-0761ec89b1c90ea2d]
+module.eks.aws_security_group.cluster[0]: Creating...
+module.vpc.aws_subnet.public[1]: Creation complete after 2s [id=subnet-0ac1a8cfa2d355348]
+module.vpc.aws_eip.nat[0]: Creating...
+aws_security_group.data: Creation complete after 5s [id=sg-05f64ad914b9faef1]
+module.vpc.aws_route.public_internet_gateway[0]: Creating...
+aws_security_group.ecs_tasks: Creation complete after 5s [id=sg-06e4791588e851d0a]
+module.vpc.aws_route_table_association.private[1]: Creating...
+module.vpc.aws_subnet.public[0]: Creation complete after 1s [id=subnet-0c50c8b11ce2bc52b]
+module.vpc.aws_route_table_association.private[0]: Creating...
+module.vpc.aws_route_table_association.private[1]: Creation complete after 1s [id=rtbassoc-070524289e2f99f3f]
+aws_vpc_security_group_ingress_rule.redis_from_ecs: Creating...
+module.eks.module.kms.aws_kms_key.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_route_table_association.private[0]: Creation complete after 2s [id=rtbassoc-0c6ac331821ee2378]
+aws_vpc_security_group_egress_rule.tasks_all: Creating...
+module.vpc.aws_eip.nat[0]: Creation complete after 2s [id=eipalloc-0e9e239c96d1a1799]
+module.vpc.aws_route.public_internet_gateway[0]: Creation complete after 2s [id=r-rtb-0c617be8035066c431080289494]
+aws_vpc_security_group_ingress_rule.backend: Creating...
+aws_vpc_security_group_ingress_rule.postgres_from_ecs: Creating...
+aws_vpc_security_group_ingress_rule.redis_from_ecs: Creation complete after 1s [id=sgr-021982789154a0a4b]
+aws_elasticache_subnet_group.lab: Creating...
+module.ecs_cluster.aws_ecs_cluster.this[0]: Creation complete after 13s [id=arn:aws:ecs:eu-west-1:ACCOUNT:cluster/shopnow-lab]
+aws_db_subnet_group.lab: Creating...
+aws_vpc_security_group_egress_rule.tasks_all: Creation complete after 0s [id=sgr-0b1f7858ea651f4a4]
+module.vpc.aws_route_table_association.public[0]: Creating...
+aws_vpc_security_group_ingress_rule.backend: Creation complete after 1s [id=sgr-06a4910d15b83feb5]
+aws_vpc_security_group_ingress_rule.postgres_from_ecs: Creation complete after 1s [id=sgr-0e52f6828c0b5b605]
+module.vpc.aws_route_table_association.public[1]: Creating...
+module.ecs_cluster.time_sleep.this[0]: Creating...
+module.ecs_alb.aws_security_group.this[0]: Creation complete after 4s [id=sg-075dbb8a6df27df09]
+aws_vpc_endpoint.s3: Creating...
+module.eks.aws_security_group.cluster[0]: Creation complete after 4s [id=sg-056590609fc5bc53d]
+module.vpc.aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-02e36656457d0eb8e]
+module.vpc.aws_nat_gateway.this[0]: Creating...
+module.ecs_alb.aws_vpc_security_group_egress_rule.this["vpc"]: Creating...
+module.vpc.aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-004c2346c770ee90d]
+module.ecs_alb.aws_vpc_security_group_ingress_rule.this["http"]: Creating...
+module.ecs_alb.aws_lb_target_group.this["frontend"]: Creation complete after 5s [id=arn:aws:elasticloadbalancing:eu-west-1:ACCOUNT:targetgroup/shopnow-lab-frontend/5141c06340013bc3]
+module.ecs_alb.aws_lb.this[0]: Creating...
+module.ecs_alb.aws_vpc_security_group_egress_rule.this["vpc"]: Creation complete after 1s [id=sgr-0c7bf7557ab105a42]
+aws_vpc_security_group_ingress_rule.frontend: Creating...
+aws_db_subnet_group.lab: Creation complete after 2s [id=shopnow-lab]
+aws_db_instance.postgres: Creating...
+module.ecs_alb.aws_vpc_security_group_ingress_rule.this["http"]: Creation complete after 0s [id=sgr-01d99496d42d1d180]
+module.ecs_frontend.aws_ecs_service.this[0]: Creating...
+aws_vpc_security_group_ingress_rule.frontend: Creation complete after 0s [id=sgr-0618c2aa3a1ec02e1]
+aws_service_discovery_private_dns_namespace.ecs: Still creating... [00m10s elapsed]
+aws_elasticache_subnet_group.lab: Creation complete after 3s [id=shopnow-lab]
+aws_elasticache_replication_group.redis: Creating...
+aws_vpc_endpoint.s3: Creation complete after 8s [id=vpce-00b3fcb4c53ddd306]
+module.eks.module.kms.aws_kms_key.this[0]: Still creating... [00m20s elapsed]
+module.ecs_cluster.time_sleep.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m10s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [00m10s elapsed]
+aws_db_instance.postgres: Still creating... [00m10s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [00m10s elapsed]
+aws_service_discovery_private_dns_namespace.ecs: Still creating... [00m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m10s elapsed]
+module.eks.module.kms.aws_kms_key.this[0]: Still creating... [00m30s elapsed]
+module.ecs_cluster.time_sleep.this[0]: Still creating... [00m20s elapsed]
+module.ecs_cluster.time_sleep.this[0]: Creation complete after 20s [id=2026-12-21T12:44:29Z]
+module.ecs_cluster.aws_ecs_cluster_capacity_providers.this[0]: Creating...
+module.eks.module.kms.aws_kms_key.this[0]: Creation complete after 31s [id=7c1e1fab-8e8e-4bf9-9b13-0aab5d00ed89]
+module.eks.module.kms.aws_kms_alias.this["cluster"]: Creating...
+module.eks.aws_iam_policy.cluster_encryption[0]: Creating...
+module.eks.aws_eks_cluster.this[0]: Creating...
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m20s elapsed]
+module.eks.module.kms.aws_kms_alias.this["cluster"]: Creation complete after 1s [id=alias/eks/shopnow-lab]
+module.ecs_alb.aws_lb.this[0]: Still creating... [00m20s elapsed]
+module.eks.aws_iam_policy.cluster_encryption[0]: Creation complete after 1s [id=arn:aws:iam::ACCOUNT:policy/shopnow-lab-cluster-ClusterEncryption310d2c52debbad025e1b82ad3a]
+aws_db_instance.postgres: Still creating... [00m20s elapsed]
+module.eks.aws_iam_role_policy_attachment.cluster_encryption[0]: Creating...
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [00m20s elapsed]
+module.eks.aws_iam_role_policy_attachment.cluster_encryption[0]: Creation complete after 1s [id=shopnow-lab-cluster-107cbed2dfbfdd10d7e95f2d09/arn:aws:iam::ACCOUNT:policy/shopnow-lab-cluster-ClusterEncryption310d2c52debbad025e1b82ad3a]
+aws_service_discovery_private_dns_namespace.ecs: Still creating... [00m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m20s elapsed]
+module.ecs_cluster.aws_ecs_cluster_capacity_providers.this[0]: Still creating... [00m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m30s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [00m30s elapsed]
+aws_db_instance.postgres: Still creating... [00m30s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [00m30s elapsed]
+aws_service_discovery_private_dns_namespace.ecs: Still creating... [00m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m30s elapsed]
+module.ecs_cluster.aws_ecs_cluster_capacity_providers.this[0]: Creation complete after 13s [id=shopnow-lab]
+aws_service_discovery_private_dns_namespace.ecs: Creation complete after 48s [id=ns-av2ysg5i7f74jkzj]
+aws_service_discovery_service.backend: Creating...
+module.eks.aws_eks_cluster.this[0]: Still creating... [00m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m40s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [00m40s elapsed]
+aws_service_discovery_service.backend: Creation complete after 1s [id=srv-zfekfqr3n5zr6yvq]
+aws_db_instance.postgres: Still creating... [00m40s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [00m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [00m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m50s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [00m50s elapsed]
+aws_db_instance.postgres: Still creating... [00m50s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [00m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [00m40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m00s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m00s elapsed]
+aws_db_instance.postgres: Still creating... [01m00s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [00m50s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m10s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m10s elapsed]
+aws_db_instance.postgres: Still creating... [01m10s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m00s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m20s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m20s elapsed]
+aws_db_instance.postgres: Still creating... [01m20s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m30s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m30s elapsed]
+aws_db_instance.postgres: Still creating... [01m30s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m40s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m40s elapsed]
+aws_db_instance.postgres: Still creating... [01m40s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m50s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [01m50s elapsed]
+aws_db_instance.postgres: Still creating... [01m50s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [01m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [02m00s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [02m00s elapsed]
+aws_db_instance.postgres: Still creating... [02m00s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Creation complete after 2m1s [id=nat-03390bfe7d1134d86]
+module.vpc.aws_route.private_nat_gateway[0]: Creating...
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [02m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m00s elapsed]
+module.vpc.aws_route.private_nat_gateway[0]: Creation complete after 2s [id=r-rtb-0195eae8ce4ea9ece1080289494]
+module.eks.aws_eks_cluster.this[0]: Still creating... [01m50s elapsed]
+module.ecs_alb.aws_lb.this[0]: Still creating... [02m10s elapsed]
+aws_db_instance.postgres: Still creating... [02m10s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [02m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m10s elapsed]
+module.ecs_alb.aws_lb.this[0]: Creation complete after 2m19s [id=arn:aws:elasticloadbalancing:eu-west-1:ACCOUNT:loadbalancer/app/shopnow-lab-ecs/c9acee022f0bda37]
+module.ecs_alb.aws_lb_listener.this["http"]: Creating...
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m00s elapsed]
+aws_db_instance.postgres: Still creating... [02m20s elapsed]
+module.ecs_frontend.aws_ecs_service.this[0]: Still creating... [02m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m20s elapsed]
+module.ecs_alb.aws_lb_listener.this["http"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:eu-west-1:ACCOUNT:listener/app/shopnow-lab-ecs/c9acee022f0bda37/3a5a53e253903678]
+module.ecs_frontend.aws_ecs_service.this[0]: Creation complete after 2m27s [id=arn:aws:ecs:eu-west-1:ACCOUNT:service/shopnow-lab/frontend]
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m10s elapsed]
+aws_db_instance.postgres: Still creating... [02m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m20s elapsed]
+aws_db_instance.postgres: Still creating... [02m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m30s elapsed]
+aws_db_instance.postgres: Still creating... [02m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m40s elapsed]
+aws_db_instance.postgres: Still creating... [03m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [02m50s elapsed]
+aws_db_instance.postgres: Still creating... [03m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m00s elapsed]
+aws_db_instance.postgres: Still creating... [03m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m10s elapsed]
+aws_db_instance.postgres: Still creating... [03m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m20s elapsed]
+aws_db_instance.postgres: Still creating... [03m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m30s elapsed]
+aws_db_instance.postgres: Still creating... [03m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m40s elapsed]
+aws_db_instance.postgres: Still creating... [04m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [03m50s elapsed]
+aws_db_instance.postgres: Still creating... [04m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m00s elapsed]
+aws_db_instance.postgres: Still creating... [04m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m10s elapsed]
+aws_db_instance.postgres: Still creating... [04m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m30s elapsed]
+aws_elasticache_replication_group.redis: Creation complete after 4m33s [id=shopnow-lab]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m20s elapsed]
+aws_db_instance.postgres: Still creating... [04m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m30s elapsed]
+aws_db_instance.postgres: Still creating... [04m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m40s elapsed]
+aws_db_instance.postgres: Still creating... [05m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [04m50s elapsed]
+aws_db_instance.postgres: Still creating... [05m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m00s elapsed]
+aws_db_instance.postgres: Still creating... [05m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m10s elapsed]
+aws_db_instance.postgres: Still creating... [05m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m20s elapsed]
+aws_db_instance.postgres: Still creating... [05m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m30s elapsed]
+aws_db_instance.postgres: Still creating... [05m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m40s elapsed]
+aws_db_instance.postgres: Still creating... [06m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [05m50s elapsed]
+aws_db_instance.postgres: Still creating... [06m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m00s elapsed]
+aws_db_instance.postgres: Still creating... [06m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m10s elapsed]
+aws_db_instance.postgres: Still creating... [06m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m20s elapsed]
+aws_db_instance.postgres: Still creating... [06m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m30s elapsed]
+aws_db_instance.postgres: Still creating... [06m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m40s elapsed]
+aws_db_instance.postgres: Still creating... [07m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [06m50s elapsed]
+aws_db_instance.postgres: Still creating... [07m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m00s elapsed]
+aws_db_instance.postgres: Still creating... [07m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m10s elapsed]
+aws_db_instance.postgres: Still creating... [07m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m20s elapsed]
+aws_db_instance.postgres: Still creating... [07m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m30s elapsed]
+aws_db_instance.postgres: Still creating... [07m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m40s elapsed]
+aws_db_instance.postgres: Still creating... [08m00s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [07m50s elapsed]
+aws_db_instance.postgres: Still creating... [08m10s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m00s elapsed]
+aws_db_instance.postgres: Still creating... [08m20s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m10s elapsed]
+aws_db_instance.postgres: Still creating... [08m30s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m20s elapsed]
+aws_db_instance.postgres: Still creating... [08m40s elapsed]
+aws_db_instance.postgres: Creation complete after 8m46s [id=db-OT43LMUGCXUGQQT4KHL7EXWXFU]
+module.ecs_backend.data.aws_iam_policy_document.task_exec[0]: Reading...
+module.ecs_backend.data.aws_iam_policy_document.task_exec[0]: Read complete after 0s [id=3431590250]
+module.ecs_backend.module.container_definition["backend"].aws_cloudwatch_log_group.this[0]: Creating...
+module.ecs_backend.aws_iam_policy.task_exec[0]: Creating...
+module.ecs_backend.aws_iam_policy.task_exec[0]: Creation complete after 2s [id=arn:aws:iam::ACCOUNT:policy/backend-task-exec-73ce7800f3c2b664dcad7495f3]
+module.ecs_backend.aws_iam_role_policy_attachment.task_exec[0]: Creating...
+module.ecs_backend.module.container_definition["backend"].aws_cloudwatch_log_group.this[0]: Creation complete after 2s [id=/aws/ecs/backend/backend]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m30s elapsed]
+module.ecs_backend.aws_iam_role_policy_attachment.task_exec[0]: Creation complete after 1s [id=backend-task-exec-0e11236ad822b5d7d71700d0d7/arn:aws:iam::ACCOUNT:policy/backend-task-exec-73ce7800f3c2b664dcad7495f3]
+module.ecs_backend.aws_ecs_task_definition.this[0]: Creating...
+module.ecs_backend.aws_ecs_task_definition.this[0]: Creation complete after 2s [id=shopnow-lab-backend]
+module.ecs_backend.aws_ecs_service.this[0]: Creating...
+module.ecs_backend.aws_ecs_service.this[0]: Creation complete after 2s [id=arn:aws:ecs:eu-west-1:ACCOUNT:service/shopnow-lab/backend]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m40s elapsed]
+module.eks.aws_eks_cluster.this[0]: Still creating... [08m50s elapsed]
+module.eks.aws_eks_cluster.this[0]: Creation complete after 8m51s [id=shopnow-lab]
+module.eks.data.aws_eks_addon_version.this["coredns"]: Reading...
+module.eks.data.tls_certificate.this[0]: Reading...
+module.eks.aws_eks_access_entry.this["cluster_creator"]: Creating...
+module.eks.time_sleep.this[0]: Creating...
+aws_vpc_security_group_ingress_rule.redis_from_eks: Creating...
+aws_vpc_security_group_ingress_rule.postgres_from_eks: Creating...
+module.eks.data.aws_eks_addon_version.this["coredns"]: Read complete after 1s [id=coredns]
+module.eks.data.tls_certificate.this[0]: Read complete after 1s [id=13102e0a8585014b9cde9ab0c4895b6972be2a09]
+module.eks.aws_iam_openid_connect_provider.oidc_provider[0]: Creating...
+module.eks.aws_eks_access_entry.this["cluster_creator"]: Creation complete after 1s [id=shopnow-lab:arn:aws:iam::ACCOUNT:user/benjamin_ssempala]
+module.eks.aws_eks_access_policy_association.this["cluster_creator_admin"]: Creating...
+aws_vpc_security_group_ingress_rule.redis_from_eks: Creation complete after 2s [id=sgr-0625c9aa95bf6fd32]
+aws_vpc_security_group_ingress_rule.postgres_from_eks: Creation complete after 2s [id=sgr-0ccfc72e74598739e]
+module.eks.aws_iam_openid_connect_provider.oidc_provider[0]: Creation complete after 1s [id=arn:aws:iam::ACCOUNT:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/7CB13D7892C6A0BECC84B21387D4C4B4]
+module.lb_controller_irsa.data.aws_iam_policy_document.assume[0]: Reading...
+module.lb_controller_irsa.data.aws_iam_policy_document.assume[0]: Read complete after 0s [id=2697495351]
+module.lb_controller_irsa.aws_iam_role.this[0]: Creating...
+module.eks.aws_eks_access_policy_association.this["cluster_creator_admin"]: Creation complete after 1s [id=shopnow-lab#arn:aws:iam::ACCOUNT:user/benjamin_ssempala#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy]
+module.lb_controller_irsa.aws_iam_role.this[0]: Creation complete after 2s [id=shopnow-lab-lb-controller-7e044271ee6151b62240cd2738]
+module.lb_controller_irsa.aws_iam_role_policy_attachment.this[0]: Creating...
+module.lb_controller_irsa.aws_iam_role_policy_attachment.this[0]: Creation complete after 0s [id=shopnow-lab-lb-controller-7e044271ee6151b62240cd2738/arn:aws:iam::ACCOUNT:policy/AWS_Load_Balancer_Controller-be307fecf558d0dc1c6f6af683]
+module.eks.time_sleep.this[0]: Still creating... [00m10s elapsed]
+module.eks.time_sleep.this[0]: Still creating... [00m20s elapsed]
+module.eks.time_sleep.this[0]: Still creating... [00m30s elapsed]
+module.eks.time_sleep.this[0]: Creation complete after 30s [id=2026-12-21T12:53:51Z]
+module.eks.module.fargate_profile["system"].data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.eks.module.fargate_profile["shopnow"].data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.eks.module.fargate_profile["shopnow"].data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=2431669449]
+module.eks.module.fargate_profile["system"].data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=2431669449]
+module.eks.module.fargate_profile["shopnow"].aws_iam_role.this[0]: Creating...
+module.eks.module.fargate_profile["system"].aws_iam_role.this[0]: Creating...
+module.eks.module.fargate_profile["shopnow"].aws_iam_role.this[0]: Creation complete after 2s [id=shopnow-c8ebfa8f973406c533c9895eb0]
+module.eks.module.fargate_profile["system"].aws_iam_role.this[0]: Creation complete after 2s [id=system-c0860ecb4fbcd47071d526252a]
+module.eks.module.fargate_profile["shopnow"].aws_iam_role_policy_attachment.this["AmazonEKSFargatePodExecutionRolePolicy"]: Creating...
+module.eks.module.fargate_profile["shopnow"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"]: Creating...
+module.eks.module.fargate_profile["system"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"]: Creating...
+module.eks.module.fargate_profile["system"].aws_iam_role_policy_attachment.this["AmazonEKSFargatePodExecutionRolePolicy"]: Creating...
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Creating...
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Creating...
+module.eks.module.fargate_profile["shopnow"].aws_iam_role_policy_attachment.this["AmazonEKSFargatePodExecutionRolePolicy"]: Creation complete after 1s [id=shopnow-c8ebfa8f973406c533c9895eb0/arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy]
+module.eks.module.fargate_profile["system"].aws_iam_role_policy_attachment.this["AmazonEKSFargatePodExecutionRolePolicy"]: Creation complete after 1s [id=system-c0860ecb4fbcd47071d526252a/arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy]
+module.eks.module.fargate_profile["system"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"]: Creation complete after 1s [id=system-c0860ecb4fbcd47071d526252a/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks.module.fargate_profile["shopnow"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"]: Creation complete after 1s [id=shopnow-c8ebfa8f973406c533c9895eb0/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [00m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [00m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [00m20s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [00m20s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [00m30s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [00m30s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [00m40s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [00m40s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [00m50s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [00m50s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m00s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m00s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m20s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m20s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m30s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m30s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m40s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m40s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [01m50s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [01m50s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m00s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m00s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m20s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m20s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m30s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m30s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m40s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m40s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Still creating... [02m50s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [02m50s elapsed]
+module.eks.module.fargate_profile["system"].aws_eks_fargate_profile.this[0]: Creation complete after 3m0s [id=shopnow-lab:system]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [03m00s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Still creating... [03m10s elapsed]
+module.eks.module.fargate_profile["shopnow"].aws_eks_fargate_profile.this[0]: Creation complete after 3m17s [id=shopnow-lab:shopnow]
+module.eks.aws_eks_addon.this["coredns"]: Creating...
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [00m10s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [00m20s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [00m30s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [00m40s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [00m50s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Still creating... [01m00s elapsed]
+module.eks.aws_eks_addon.this["coredns"]: Creation complete after 1m9s [id=shopnow-lab:coredns]
+
+Apply complete! Resources: 84 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+account_id = "ACCOUNT"
+ecr_repositories = {
+  "backend" = "ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/shopnow-lab/backend"
+  "frontend" = "ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/shopnow-lab/frontend"
+}
+ecs_cluster_name = "shopnow-lab"
+ecs_task_security_group_id = "sg-06e4791588e851d0a"
+ecs_url = "http://shopnow-lab-ecs-458300677.eu-west-1.elb.amazonaws.com"
+eks_cluster_name = "shopnow-lab"
+eks_cluster_security_group_id = "sg-0cfe0a9624777ad64"
+load_balancer_controller_role_arn = "arn:aws:iam::ACCOUNT:role/shopnow-lab-lb-controller-7e044271ee6151b62240cd2738"
+private_subnet_ids = [
+  "subnet-0cb1449173c625c8f",
+  "subnet-0093cf86f1296e178",
+]
+public_subnet_ids = [
+  "subnet-0c50c8b11ce2bc52b",
+  "subnet-0ac1a8cfa2d355348",
+]
+rds_address = "shopnow-lab.c7ua0ykiq7qr.eu-west-1.rds.amazonaws.com"
+rds_secret_arn = "arn:aws:secretsmanager:eu-west-1:ACCOUNT:secret:rds!db-4c4b480d-1f90-4abf-b7ef-163d7da45deb-cRuOwD"
+redis_address = "master.shopnow-lab.bjwl1s.euw1.cache.amazonaws.com"
+region = "eu-west-1"
+trusted_cidr = "TRUSTED_IP/32"
+vpc_id = "vpc-035c419f5a211f253"

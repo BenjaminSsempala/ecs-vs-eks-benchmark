@@ -1,0 +1,8 @@
+kube-system	aws-load-balancer-controller		0.25vCPU 0.5GB
+kube-system	aws-load-balancer-controller		0.25vCPU 0.5GB
+kube-system	coredns	{"cpu":"100m","memory":"70Mi"}	0.25vCPU 0.5GB
+kube-system	coredns	{"cpu":"100m","memory":"70Mi"}	0.25vCPU 0.5GB
+shopnow	backend	{"cpu":"250m","memory":"512Mi"}	0.25vCPU 1GB
+shopnow	backend	{"cpu":"250m","memory":"512Mi"}	0.25vCPU 1GB
+shopnow	frontend	{"cpu":"250m","memory":"512Mi"}	0.25vCPU 1GB
+shopnow	frontend	{"cpu":"250m","memory":"512Mi"}	0.25vCPU 1GB

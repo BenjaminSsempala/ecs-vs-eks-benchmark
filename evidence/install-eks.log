@@ -1,0 +1,25 @@
+skip: repo add (using verified local chart)
+Release "aws-load-balancer-controller" does not exist. Installing it now.
+NAME: aws-load-balancer-controller
+LAST DEPLOYED: Mon Dec 21 15:10:55 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+AWS Load Balancer controller installed!
+namespace/shopnow created
+secret/shopnow-db created
+namespace/shopnow configured
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+ingress.networking.k8s.io/frontend created
+Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 1 of 2 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+NAME       CLASS   HOSTS   ADDRESS                                                                 PORTS   AGE
+frontend   alb     *       k8s-shopnow-frontend-378167a219-265501471.eu-west-1.elb.amazonaws.com   80      58s

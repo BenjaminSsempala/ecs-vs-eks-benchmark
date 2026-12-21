@@ -1,0 +1,42 @@
+# EKS state captured 2026-12-21T13:14:56Z
+Server Version: v1.37.1-eks-91f89a9
+NAME STATUS VERSION INTERNAL-IP
+fargate-ip-10-42-10-132.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.10.132
+fargate-ip-10-42-10-198.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.10.198
+fargate-ip-10-42-10-202.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.10.202
+fargate-ip-10-42-11-101.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.11.101
+fargate-ip-10-42-11-144.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.11.144
+fargate-ip-10-42-11-174.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.11.174
+fargate-ip-10-42-11-180.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.11.180
+fargate-ip-10-42-11-58.eu-west-1.compute.internal Ready v1.37.3-eks-609cc31 10.42.11.58
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                     SELECTOR
+deployment.apps/backend    2/2     2            2           2m35s   backend      ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/shopnow-lab/backend:latest    app=backend
+deployment.apps/frontend   2/2     2            2           2m30s   frontend     ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/shopnow-lab/frontend:latest   app=frontend
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/backend    ClusterIP   172.20.60.62    <none>        3000/TCP   2m35s   app=backend
+service/frontend   ClusterIP   172.20.214.25   <none>        80/TCP     2m30s   app=frontend
+
+NAME                                 CLASS   HOSTS   ADDRESS                                                                 PORTS   AGE
+ingress.networking.k8s.io/frontend   alb     *       k8s-shopnow-frontend-378167a219-265501471.eu-west-1.elb.amazonaws.com   80      2m25s
+
+NAME                                            ADDRESSTYPE   PORTS   ENDPOINTS                   AGE
+endpointslice.discovery.k8s.io/backend-29snz    IPv4          3000    10.42.10.198,10.42.11.174   2m35s
+endpointslice.discovery.k8s.io/frontend-wcxcq   IPv4          8080    10.42.11.101,10.42.11.180   2m30s
+
+NAME                       READY   STATUS    RESTARTS   AGE     IP             NODE                                                 NOMINATED NODE   READINESS GATES
+backend-85bd799449-7dqwj   1/1     Running   0          2m38s   10.42.11.174   fargate-ip-10-42-11-174.eu-west-1.compute.internal   <none>           <none>
+backend-85bd799449-8p7d8   1/1     Running   0          2m38s   10.42.10.198   fargate-ip-10-42-10-198.eu-west-1.compute.internal   <none>           <none>
+frontend-854474d48-nlmgc   1/1     Running   0          2m33s   10.42.11.101   fargate-ip-10-42-11-101.eu-west-1.compute.internal   <none>           <none>
+frontend-854474d48-smkb2   1/1     Running   0          2m33s   10.42.11.180   fargate-ip-10-42-11-180.eu-west-1.compute.internal   <none>           <none>
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS                     IMAGES                                                                         SELECTOR
+aws-load-balancer-controller   2/2     2            2           3m54s   aws-load-balancer-controller   public.ecr.aws/eks/aws-load-balancer-controller:v3.8.0                         app.kubernetes.io/instance=aws-load-balancer-controller,app.kubernetes.io/name=aws-load-balancer-controller
+coredns                        2/2     2            2           17m     coredns                        ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.14.7-eksbuild.42   eks.amazonaws.com/component=coredns,k8s-app=kube-dns
+
+backend-85bd799449-7dqwj  readiness=/health  liveness=/live  req={"cpu":"250m","memory":"512Mi"}  fargate-size=0.25vCPU 1GB
+backend-85bd799449-8p7d8  readiness=/health  liveness=/live  req={"cpu":"250m","memory":"512Mi"}  fargate-size=0.25vCPU 1GB
+EKS ALB target group (type ip) health:
+10.42.11.101	healthy
+10.42.11.180	healthy

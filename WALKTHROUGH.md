@@ -1,6 +1,6 @@
 # ShopNow comparison walkthrough
 
-Status: preparation in progress; record actual observations below only after running the tests.
+Status: tests run on 2026-12-21; results below.
 
 ## Describe the architecture
 
@@ -22,11 +22,13 @@ Open each platform's ALB address from the trusted connection. Refresh the catalo
 
 | Metric | ECS | EKS |
 | --- | --- | --- |
-| Setup and deployment time | Not measured | Not measured |
-| Failure time and replacement-ready time | Not measured | Not measured |
-| Successful / failed requests | Not measured | Not measured |
-| Cost for test period | Not measured | Not measured |
-| Operational notes | Not recorded | Not recorded |
+| Setup and deployment time | about 2.5 min of platform resources | about 16 min (cluster, Fargate profiles, CoreDNS, then `install-eks.sh`) |
+| Failure time and replacement-ready time | 57.9 s, 62.3 s | 57.5 s, 48.6 s |
+| Successful / failed requests | 531 / 0 | 554 / 0 |
+| Cost for test period | about $0.075/h platform-specific | about $0.233/h platform-specific |
+| Operational notes | Cloud Map lists tasks before they're healthy | Pods get 1 GB Fargate VMs; 4 extra system pods; no AZ spread by default |
+
+Measured on 2026-12-21; method, raw data and caveats are in [evidence/FINDINGS.md](evidence/FINDINGS.md).
 
 Include EKS system pods, EKS control-plane charges, ALBs, NAT, network usage, RDS, Valkey and storage in cost reporting. Shared data and network costs should be identified and allocated consistently. EKS adds per-pod system overhead and rounds Fargate sizes; compare actual provisioned capacity as well as application requests. AWS billing data can arrive later.
 

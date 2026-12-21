@@ -1,0 +1,1 @@
+http://k8s-shopnow-frontend-378167a219-265501471.eu-west-1.elb.amazonaws.com

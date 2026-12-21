@@ -1,0 +1,5 @@
+13:19:03.945 KILL delete pod backend-85bd799449-7dqwj
+13:19:09.582 backend-85bd799449-8p7d8=Running/ready:true backend-85bd799449-zpjdf=Pending/ready:  endpoints-ready=1
+13:19:46.617 backend-85bd799449-8p7d8=Running/ready:true backend-85bd799449-zpjdf=Pending/ready:false  endpoints-ready=1
+13:19:51.132 backend-85bd799449-8p7d8=Running/ready:true backend-85bd799449-zpjdf=Running/ready:true  endpoints-ready=2
+13:19:51.140 RECOVERED 2 ready pods, 2 ready endpoints, victim gone

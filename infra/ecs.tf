@@ -120,7 +120,6 @@ resource "aws_service_discovery_service" "backend" {
       type = "A"
     }
   }
-  health_check_custom_config {}
 }
 
 # Backend service: 2 tasks, registered in Cloud Map, password injected from Secrets Manager
