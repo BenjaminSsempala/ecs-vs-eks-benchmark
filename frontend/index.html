@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShopNow catalogue</title></head>
+<body>
+  <main><h1>ShopNow</h1><p>Our product catalogue</p><p id="status">Loading products…</p><ul id="products"></ul><p id="views"></p><button id="refresh">Refresh catalogue</button></main>
+  <script>
+    async function loadCatalogue() {
+      const status = document.getElementById('status');
+      const list = document.getElementById('products');
+      list.replaceChildren();
+      document.getElementById('views').textContent = '';
+      status.textContent = 'Loading products…';
+      try {
+        const response = await fetch('/api/products');
+        if (!response.ok) throw new Error('Request failed');
+        const data = await response.json();
+        data.products.forEach(product => {
+          const item = document.createElement('li');
+          item.textContent = `${product.name} - $${product.price}`;
+          list.appendChild(item);
+        });
+        status.textContent = data.products.length ? 'Available products' : 'No products available.';
+        document.getElementById('views').textContent = `Catalogue views: ${data.views}`;
+      } catch { status.textContent = 'The catalogue is temporarily unavailable. Please try again.'; }
+    }
+    document.getElementById('refresh').addEventListener('click', loadCatalogue);
+    loadCatalogue();
+  </script>
+</body></html>
