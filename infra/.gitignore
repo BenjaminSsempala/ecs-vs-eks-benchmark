@@ -2,7 +2,6 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
-.terraform.lock.hcl
 
 *.tfplan
 *.tfstate.lock.info

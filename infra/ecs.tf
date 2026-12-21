@@ -67,7 +67,7 @@ resource "aws_service_discovery_service" "backend" {
       type = "A"
     }
   }
-  health_check_custom_config { failure_threshold = 1 }
+  health_check_custom_config {}
 }
 resource "aws_cloudwatch_log_group" "ecs" {
   for_each          = toset(["frontend", "backend"])
