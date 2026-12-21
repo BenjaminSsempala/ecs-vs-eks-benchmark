@@ -22,8 +22,10 @@ export AWS_REGION RDS_HOST REDIS_HOST TRUSTED_CIDR
 aws eks update-kubeconfig --region "$AWS_REGION" --name "$CLUSTER" --kubeconfig "$KUBECONFIG" >/dev/null
 
 # Install the Load Balancer Controller; Helm creates its service account with the IRSA role
-"$HELM" repo add eks https://aws.github.io/eks-charts --force-update
-"$HELM" upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system --version 3.8.0 \
+# LBC_CHART may point at a local, digest-checked chart file when the Helm repo is unreachable
+CHART=${LBC_CHART:-eks/aws-load-balancer-controller}
+[[ -z "${LBC_CHART:-}" ]] && "$HELM" repo add eks https://aws.github.io/eks-charts --force-update
+"$HELM" upgrade --install aws-load-balancer-controller "$CHART" -n kube-system --version 3.8.0 \
   --set clusterName="$CLUSTER" --set region="$AWS_REGION" --set vpcId="$VPC" \
   --set serviceAccount.name=aws-load-balancer-controller \
   --set "serviceAccount.annotations.eks\.amazonaws\.com/role-arn=$ROLE" \
