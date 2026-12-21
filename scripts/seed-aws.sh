@@ -18,7 +18,7 @@ DETAIL=$(aws ecs describe-tasks --region "$REGION" --cluster "$CLUSTER" --tasks 
 EXIT_CODE=$(jq -r '.tasks[0].containers[0].exitCode // "missing"' <<< "$DETAIL")
 if [[ "$EXIT_CODE" != 0 ]]; then
   jq '{stoppedReason: .tasks[0].stoppedReason, containers: .tasks[0].containers}' <<< "$DETAIL" >&2
-  echo "Check /ecs/shopnow-lab/backend in CloudWatch Logs." >&2
+  echo "Check /aws/ecs/backend/backend in CloudWatch Logs." >&2
   exit 1
 fi
 echo 'Both benchmark databases have been initialized.'

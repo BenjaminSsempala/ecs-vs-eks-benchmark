@@ -1,31 +1,81 @@
-# ECS cluster with Container Insights metrics
-resource "aws_ecs_cluster" "lab" {
-  name = var.name
-  setting {
-    name  = "containerInsights"
-    value = "enabled"
+# Settings both services share; sized to match the EKS pods
+locals {
+  ecs_service_defaults = {
+    cpu                        = 256
+    memory                     = 512
+    desired_count              = 2
+    enable_autoscaling         = false
+    create_tasks_iam_role      = false
+    create_security_group      = false
+    deployment_circuit_breaker = { enable = true, rollback = true }
+  }
+  ecs_health_check = {
+    interval    = 15
+    timeout     = 5
+    retries     = 3
+    startPeriod = 30
   }
 }
-# Lab-only HTTP. Access is restricted to the trusted operator IP.
-resource "aws_security_group" "ecs_alb" {
-  name        = "${var.name}-ecs-alb"
-  description = "Lab HTTP from trusted operator"
-  vpc_id      = module.vpc.vpc_id
+
+# ECS cluster with Container Insights metrics
+module "ecs_cluster" {
+  source  = "terraform-aws-modules/ecs/aws//modules/cluster"
+  version = "7.9.0"
+
+  name = var.name
+
+  # ECS Exec is not used, so no exec log group
+  create_cloudwatch_log_group = false
 }
-resource "aws_vpc_security_group_ingress_rule" "alb_http" {
-  security_group_id = aws_security_group.ecs_alb.id
-  description       = "HTTP from the trusted operator IP"
-  cidr_ipv4         = var.trusted_cidr
-  from_port         = 80
-  to_port           = 80
-  ip_protocol       = "tcp"
+
+# Public ALB for the ECS frontend. Lab-only HTTP, restricted to the trusted operator IP.
+module "ecs_alb" {
+  source  = "terraform-aws-modules/alb/aws"
+  version = "10.5.1"
+
+  name                       = "${var.name}-ecs"
+  vpc_id                     = module.vpc.vpc_id
+  subnets                    = module.vpc.public_subnets
+  enable_deletion_protection = false
+
+  security_group_ingress_rules = {
+    http = {
+      description = "HTTP from the trusted operator IP"
+      from_port   = 80
+      to_port     = 80
+      ip_protocol = "tcp"
+      cidr_ipv4   = var.trusted_cidr
+    }
+  }
+  security_group_egress_rules = {
+    vpc = {
+      description = "To tasks and their health checks inside the VPC"
+      ip_protocol = "-1"
+      cidr_ipv4   = module.vpc.vpc_cidr_block
+    }
+  }
+
+  listeners = {
+    http = {
+      port     = 80
+      protocol = "HTTP"
+      forward  = { target_group_key = "frontend" }
+    }
+  }
+
+  # ECS registers task IPs itself, so the module creates no attachments
+  target_groups = {
+    frontend = {
+      name              = "${var.name}-frontend"
+      protocol          = "HTTP"
+      port              = 8080
+      target_type       = "ip"
+      create_attachment = false
+      health_check      = { path = "/health" }
+    }
+  }
 }
-resource "aws_vpc_security_group_egress_rule" "alb_all" {
-  security_group_id = aws_security_group.ecs_alb.id
-  description       = "All outbound, to tasks and their health checks"
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1"
-}
+
 # ECS tasks: inbound only from the ALB and from other tasks
 resource "aws_security_group" "ecs_tasks" {
   name        = "${var.name}-ecs-tasks"
@@ -41,7 +91,7 @@ resource "aws_vpc_security_group_egress_rule" "tasks_all" {
 resource "aws_vpc_security_group_ingress_rule" "frontend" {
   security_group_id            = aws_security_group.ecs_tasks.id
   description                  = "Frontend from the ECS ALB"
-  referenced_security_group_id = aws_security_group.ecs_alb.id
+  referenced_security_group_id = module.ecs_alb.security_group_id
   from_port                    = 8080
   to_port                      = 8080
   ip_protocol                  = "tcp"
@@ -54,29 +104,8 @@ resource "aws_vpc_security_group_ingress_rule" "backend" {
   to_port                      = 3000
   ip_protocol                  = "tcp"
 }
-resource "aws_lb" "ecs" {
-  name               = "${var.name}-ecs"
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.ecs_alb.id]
-  subnets            = module.vpc.public_subnets
-}
-resource "aws_lb_target_group" "frontend" {
-  name        = "${var.name}-frontend"
-  port        = 8080
-  protocol    = "HTTP"
-  vpc_id      = module.vpc.vpc_id
-  target_type = "ip"
-  health_check { path = "/health" }
-}
-resource "aws_lb_listener" "ecs" {
-  load_balancer_arn = aws_lb.ecs.arn
-  port              = 80
-  protocol          = "HTTP"
-  default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.frontend.arn
-  }
-}
+
+# Cloud Map: backend.shopnow.internal resolves to the healthy backend task IPs
 resource "aws_service_discovery_private_dns_namespace" "ecs" {
   name = "shopnow.internal"
   vpc  = module.vpc.vpc_id
@@ -93,32 +122,34 @@ resource "aws_service_discovery_service" "backend" {
   }
   health_check_custom_config {}
 }
-resource "aws_cloudwatch_log_group" "ecs" {
-  for_each          = toset(["frontend", "backend"])
-  name              = "/ecs/${var.name}/${each.key}"
-  retention_in_days = 7
-}
-resource "aws_iam_role" "ecs_execution" {
-  name               = "${var.name}-ecs-execution"
-  assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "ecs-tasks.amazonaws.com" }, Action = "sts:AssumeRole" }] })
-}
-resource "aws_iam_role_policy_attachment" "ecs_execution" {
-  role       = aws_iam_role.ecs_execution.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
-}
-resource "aws_iam_role_policy" "ecs_secret" {
-  role   = aws_iam_role.ecs_execution.id
-  policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Action = ["secretsmanager:GetSecretValue"], Resource = aws_db_instance.postgres.master_user_secret[0].secret_arn }] })
-}
-locals {
-  ecs_app = {
-    frontend = {
-      port        = 8080
-      environment = [{ name = "BACKEND_URL", value = "http://backend.shopnow.internal:3000" }]
-      secrets     = []
-    }
+
+# Backend service: 2 tasks, registered in Cloud Map, password injected from Secrets Manager
+module "ecs_backend" {
+  source  = "terraform-aws-modules/ecs/aws//modules/service"
+  version = "7.9.0"
+
+  name                       = "backend"
+  family                     = "${var.name}-backend"
+  cluster_arn                = module.ecs_cluster.arn
+  cpu                        = local.ecs_service_defaults.cpu
+  memory                     = local.ecs_service_defaults.memory
+  desired_count              = local.ecs_service_defaults.desired_count
+  enable_autoscaling         = local.ecs_service_defaults.enable_autoscaling
+  create_tasks_iam_role      = local.ecs_service_defaults.create_tasks_iam_role
+  create_security_group      = local.ecs_service_defaults.create_security_group
+  deployment_circuit_breaker = local.ecs_service_defaults.deployment_circuit_breaker
+  subnet_ids                 = module.vpc.private_subnets
+  security_group_ids         = [aws_security_group.ecs_tasks.id]
+
+  # Execution role may read only the RDS password secret
+  task_exec_secret_arns = [aws_db_instance.postgres.master_user_secret[0].secret_arn]
+
+  service_registries = { registry_arn = aws_service_discovery_service.backend.arn }
+
+  container_definitions = {
     backend = {
-      port = 3000
+      image        = "${aws_ecr_repository.app["backend"].repository_url}:latest"
+      portMappings = [{ name = "backend", containerPort = 3000, protocol = "tcp" }]
       environment = [
         { name = "PGHOST", value = aws_db_instance.postgres.address },
         { name = "PGUSER", value = "shopnowadmin" },
@@ -128,57 +159,49 @@ locals {
         { name = "REDIS_COUNTER_KEY", value = "shopnow:ecs:catalogue:views" }
       ]
       secrets = [{ name = "PGPASSWORD", valueFrom = "${aws_db_instance.postgres.master_user_secret[0].secret_arn}:password::" }]
+      healthCheck = merge(local.ecs_health_check, {
+        command = ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      })
+      cloudwatch_log_group_retention_in_days = 7
     }
   }
 }
-resource "aws_ecs_task_definition" "app" {
-  for_each                 = local.ecs_app
-  family                   = "${var.name}-${each.key}"
-  requires_compatibilities = ["FARGATE"]
-  network_mode             = "awsvpc"
-  cpu                      = "256"
-  memory                   = "512"
-  execution_role_arn       = aws_iam_role.ecs_execution.arn
-  container_definitions = jsonencode([{
-    name         = each.key, image = "${aws_ecr_repository.app[each.key].repository_url}:latest", essential = true
-    portMappings = [{ containerPort = each.value.port, protocol = "tcp" }]
-    environment  = each.value.environment
-    secrets      = each.value.secrets
-    healthCheck = {
-      command  = ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:${each.value.port}/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
-      interval = 15, timeout = 5, retries = 3, startPeriod = 30
+
+# Frontend service: 2 tasks behind the ALB, finds the backend through Cloud Map
+module "ecs_frontend" {
+  source  = "terraform-aws-modules/ecs/aws//modules/service"
+  version = "7.9.0"
+
+  name                       = "frontend"
+  family                     = "${var.name}-frontend"
+  cluster_arn                = module.ecs_cluster.arn
+  cpu                        = local.ecs_service_defaults.cpu
+  memory                     = local.ecs_service_defaults.memory
+  desired_count              = local.ecs_service_defaults.desired_count
+  enable_autoscaling         = local.ecs_service_defaults.enable_autoscaling
+  create_tasks_iam_role      = local.ecs_service_defaults.create_tasks_iam_role
+  create_security_group      = local.ecs_service_defaults.create_security_group
+  deployment_circuit_breaker = local.ecs_service_defaults.deployment_circuit_breaker
+  subnet_ids                 = module.vpc.private_subnets
+  security_group_ids         = [aws_security_group.ecs_tasks.id]
+
+  load_balancer = {
+    service = {
+      target_group_arn = module.ecs_alb.target_groups["frontend"].arn
+      container_name   = "frontend"
+      container_port   = 8080
     }
-    logConfiguration = { logDriver = "awslogs", options = { awslogs-group = aws_cloudwatch_log_group.ecs[each.key].name, awslogs-region = var.aws_region, awslogs-stream-prefix = "app" } }
-  }])
-}
-resource "aws_ecs_service" "backend" {
-  name            = "backend"
-  cluster         = aws_ecs_cluster.lab.id
-  task_definition = aws_ecs_task_definition.app["backend"].arn
-  desired_count   = 2
-  launch_type     = "FARGATE"
-  network_configuration {
-    subnets         = module.vpc.private_subnets
-    security_groups = [aws_security_group.ecs_tasks.id]
   }
-  service_registries { registry_arn = aws_service_discovery_service.backend.arn }
-  depends_on = [aws_iam_role_policy.ecs_secret, aws_iam_role_policy_attachment.ecs_execution]
-}
-resource "aws_ecs_service" "frontend" {
-  name            = "frontend"
-  cluster         = aws_ecs_cluster.lab.id
-  task_definition = aws_ecs_task_definition.app["frontend"].arn
-  desired_count   = 2
-  launch_type     = "FARGATE"
-  network_configuration {
-    subnets         = module.vpc.private_subnets
-    security_groups = [aws_security_group.ecs_tasks.id]
+
+  container_definitions = {
+    frontend = {
+      image        = "${aws_ecr_repository.app["frontend"].repository_url}:latest"
+      portMappings = [{ name = "frontend", containerPort = 8080, protocol = "tcp" }]
+      environment  = [{ name = "BACKEND_URL", value = "http://backend.shopnow.internal:3000" }]
+      healthCheck = merge(local.ecs_health_check, {
+        command = ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:8080/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      })
+      cloudwatch_log_group_retention_in_days = 7
+    }
   }
-  load_balancer {
-    target_group_arn = aws_lb_target_group.frontend.arn
-    container_name   = "frontend"
-    container_port   = 8080
-  }
-  depends_on = [aws_lb_listener.ecs, aws_iam_role_policy_attachment.ecs_execution]
 }
-output "ecs_url" { value = "http://${aws_lb.ecs.dns_name}" }
