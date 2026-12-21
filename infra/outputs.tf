@@ -13,3 +13,4 @@ output "rds_secret_arn" { value = aws_db_instance.postgres.master_user_secret[0]
 output "redis_address" { value = aws_elasticache_replication_group.redis.primary_endpoint_address }
 output "load_balancer_controller_role_arn" { value = module.lb_controller_irsa.arn }
 output "ecs_url" { value = "http://${module.ecs_alb.dns_name}" }
+output "trusted_cidr" { value = var.trusted_cidr }

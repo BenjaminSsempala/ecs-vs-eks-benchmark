@@ -1,0 +1,5 @@
+# ShopNow namespace; the Fargate profile matches pods by this namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shopnow

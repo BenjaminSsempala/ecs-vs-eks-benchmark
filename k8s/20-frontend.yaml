@@ -1,0 +1,33 @@
+# Frontend pods and their Service; the Ingress sends traffic here
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: frontend, namespace: shopnow}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: frontend}
+  template:
+    metadata:
+      labels: {app: frontend}
+    spec:
+      containers:
+        - name: frontend
+          image: ${FRONTEND_IMAGE}
+          imagePullPolicy: Always
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: BACKEND_URL, value: "http://backend.shopnow.svc.cluster.local:3000"}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: 250m, memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: frontend, namespace: shopnow}
+spec:
+  selector: {app: frontend}
+  ports: [{port: 80, targetPort: 8080}]

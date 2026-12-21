@@ -15,7 +15,7 @@ REDIS_HOST=$(output redis_address)
 ACCOUNT=$(output account_id)
 export FRONTEND_IMAGE="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/shopnow-lab/frontend:latest"
 export BACKEND_IMAGE="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/shopnow-lab/backend:latest"
-: "${TRUSTED_CIDR:?Set TRUSTED_CIDR to the same trusted /32 used by Terraform}"
+TRUSTED_CIDR=$(output trusted_cidr)
 export AWS_REGION RDS_HOST REDIS_HOST TRUSTED_CIDR
 
 # Point kubectl at the cluster
@@ -36,8 +36,11 @@ aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$SECRET_
   | "$KUBECTL" -n shopnow create secret generic shopnow-db --from-file=password=/dev/stdin --dry-run=client -o yaml \
   | "$KUBECTL" apply -f -
 
-# Deploy the app and wait for it
-envsubst '${FRONTEND_IMAGE} ${BACKEND_IMAGE} ${RDS_HOST} ${REDIS_HOST} ${TRUSTED_CIDR}' < "$ROOT/k8s/app.yaml.template" | "$KUBECTL" apply -f -
+# Fill the placeholders in each numbered manifest, apply them in order, then wait for the app
+# shellcheck disable=SC2016 # envsubst needs the literal ${VAR} names
+for manifest in "$ROOT"/k8s/[0-9]*.yaml; do
+  envsubst '${FRONTEND_IMAGE} ${BACKEND_IMAGE} ${RDS_HOST} ${REDIS_HOST} ${TRUSTED_CIDR}' < "$manifest" | "$KUBECTL" apply -f -
+done
 "$KUBECTL" -n shopnow rollout status deployment/backend --timeout=10m
 "$KUBECTL" -n shopnow rollout status deployment/frontend --timeout=10m
 "$KUBECTL" -n shopnow get ingress frontend
