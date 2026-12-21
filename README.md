@@ -2,6 +2,12 @@
 
 This is the local first step of the ECS/EKS comparison. The frontend proxies `/api/products` to the backend. The backend reads three seeded products from PostgreSQL and increments a Redis counter on every successful catalogue request. A dependency failure returns HTTP 503. The backend `/health` endpoint checks both dependencies; the frontend `/health` checks the frontend process only.
 
+## Architecture
+
+![ShopNow architecture](docs/architecture.png)
+
+The same frontend and backend run on ECS Fargate (left) and EKS Fargate (right) in one VPC in eu-west-1. Each has its own public ALB, open only to the operator's IP, and both share one RDS PostgreSQL instance and one ElastiCache Redis cluster in the private subnets, with a separate database and counter key per platform. The source is [docs/architecture.puml](docs/architecture.puml).
+
 ## Run locally
 
 Requires Docker Engine and Docker Compose. From this directory:

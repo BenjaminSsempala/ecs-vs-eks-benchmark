@@ -1,0 +1,119 @@
+@startuml architecture
+' ShopNow ECS vs EKS lab: UML deployment diagram. One VPC, the same app on ECS Fargate and EKS Fargate, one shared data tier.
+' Render: docker run --rm -e PLANTUML_LIMIT_SIZE=8192 -v "$PWD/docs:/data" plantuml/plantuml:1.2026.10 -tpng /data/architecture.puml
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 20
+skinparam titleFontSize 26
+skinparam dpi 100
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam nodesep 30
+skinparam ranksep 45
+skinparam ArrowThickness 2.5
+skinparam ArrowFontSize 18
+skinparam stereotypeFontSize 16
+skinparam legendFontSize 18
+skinparam node {
+  BorderColor #444444
+  BackgroundColor #FFFFFF
+}
+skinparam component {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+skinparam database {
+  BorderColor #555555
+  BackgroundColor #F4F4F4
+}
+skinparam artifact {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+
+title ShopNow on ECS Fargate vs EKS Fargate · eu-west-1
+
+actor "Operator\n(one IP, /32)" as op
+
+node "VPC 10.42.0.0/16 · 2 AZs" <<VPC>> as vpc #F2F6FA {
+
+  node "Internet Gateway" <<IGW>> as igw #EEEEEE
+
+  node "Public subnets 10.42.0.0/24 · 10.42.1.0/24" <<subnet>> as pub {
+    node "ECS ALB :80" <<ALB>> as ecsalb #FFF1DC
+    node "NAT gateway\n(AZ a only)" <<NAT>> as nat #EEEEEE
+    node "EKS ALB :80" <<ALB>> as eksalb #E3F0FF
+  }
+
+  node "Private subnets 10.42.10.0/24 · 10.42.11.0/24" <<subnet>> as priv {
+
+    node "ECS cluster" <<ECS Fargate>> as ecs #FFF1DC {
+      component "frontend\n2 tasks :8080" <<ECS service>> as ecsfe
+      component "backend\n2 tasks :3000" <<ECS service>> as ecsbe
+      component "shopnow.internal" <<Cloud Map>> as cmap
+    }
+
+    node "EKS cluster" <<EKS Fargate>> as eks #E3F0FF {
+      node "shopnow" <<Fargate profile>> as ns {
+        component "frontend\n2 pods :8080" <<Deployment>> as eksfe
+        component "backend\nClusterIP :3000" <<Service>> as ekssvc
+        component "backend\n2 pods :3000" <<Deployment>> as eksbe
+      }
+      node "kube-system" <<Fargate profile>> as kubesys {
+        component "Load Balancer\nController (IRSA)" <<Deployment>> as lbc
+        component "CoreDNS" <<Deployment>> as coredns
+      }
+    }
+
+    database "PostgreSQL 16\nshopnow_ecs · shopnow_eks" <<RDS>> as rds
+    database "Redis 7.1 (TLS)\none counter key each" <<ElastiCache>> as redis
+  }
+
+  node "S3 endpoint\n(gateway)" <<VPC endpoint>> as s3ep #EEEEEE
+}
+
+node "Regional services\n(reached via NAT)" <<AWS>> as regional {
+  artifact "frontend + backend\nimages" <<ECR>> as ecr
+  component "DB password\n(RDS-managed)" <<Secrets Manager>> as sm
+  component "ECS task logs" <<CloudWatch Logs>> as cw
+  component "OIDC provider\nfor IRSA" <<IAM>> as oidc
+}
+
+' request path
+op -[#333333]-> igw : HTTP :80
+igw -[#333333]-> ecsalb
+igw -[#333333]-> eksalb
+ecsalb -[#333333]-> ecsfe
+eksalb -[#333333]-> eksfe
+ecsfe -[#333333]-> ecsbe : backend.shopnow.internal
+eksfe -[#333333]-> ekssvc : backend.shopnow.svc
+ekssvc -[#333333]-> eksbe
+
+' service discovery and control
+ecsbe .[#7A4FC4].> cmap : registers
+eksfe .[#7A4FC4].> coredns : resolves
+lbc .[#7A4FC4].> eksalb : creates\nfrom Ingress
+
+' data
+ecsbe -[#2E9B3A]-> rds
+ecsbe -[#2E9B3A]-> redis
+eksbe -[#2E9B3A]-> rds
+eksbe -[#2E9B3A]-> redis
+
+' outbound
+nat -[#888888]-> igw
+
+' layout hints
+pub -[hidden]down-> priv
+ecs -[hidden]right-> eks
+vpc -[hidden]right-> regional
+ecr -[hidden]down-> sm
+sm -[hidden]down-> cw
+cw -[hidden]down-> oidc
+
+legend bottom
+  |<#333333>        | request path |
+  |<#2E9B3A>        | backend → Postgres / Redis (TLS) |
+  |<#7A4FC4>        | discovery and control |
+  |<#888888>        | outbound via NAT |
+endlegend
+@enduml
