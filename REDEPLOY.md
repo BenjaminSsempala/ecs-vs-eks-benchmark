@@ -1,6 +1,6 @@
 # Recreate the ShopNow lab
 
-This recreates billable AWS resources. The database contents and Redis counters are fresh; the sample products are re-seeded. Allow time for AWS to provision the EKS cluster, RDS, Redis, Fargate and load balancers. Confirm the account and estimate costs before applying. The lab uses restricted HTTP and sample data only.
+This recreates billable AWS resources. The database contents and Valkey counters are fresh; the sample products are re-seeded. Allow time for AWS to provision the EKS cluster, RDS, Redis, Fargate and load balancers. Confirm the account and estimate costs before applying. The lab uses restricted HTTP and sample data only.
 
 ## Prerequisites
 

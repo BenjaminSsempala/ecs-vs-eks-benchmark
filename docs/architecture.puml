@@ -64,8 +64,8 @@ node "VPC 10.42.0.0/16 · 2 AZs" <<VPC>> as vpc #F2F6FA {
       }
     }
 
-    database "PostgreSQL 16\nshopnow_ecs · shopnow_eks" <<RDS>> as rds
-    database "Redis 7.1 (TLS)\none counter key each" <<ElastiCache>> as redis
+    database "PostgreSQL 18\nshopnow_ecs · shopnow_eks" <<RDS>> as rds
+    database "Valkey 9.2 (TLS)\none counter key each" <<ElastiCache>> as redis
   }
 
   node "S3 endpoint\n(gateway)" <<VPC endpoint>> as s3ep #EEEEEE
@@ -112,7 +112,7 @@ cw -[hidden]down-> oidc
 
 legend bottom
   |<#333333>        | request path |
-  |<#2E9B3A>        | backend → Postgres / Redis (TLS) |
+  |<#2E9B3A>        | backend → Postgres / Valkey (TLS) |
   |<#7A4FC4>        | discovery and control |
   |<#888888>        | outbound via NAT |
 endlegend

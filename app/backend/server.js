@@ -35,7 +35,7 @@ async function main() {
   const server = createServer({ db, cache });
   server.listen(process.env.PORT || 3000, '0.0.0.0');
   async function shutdown() {
-    server.close(async () => { await cache.quit(); await db.end(); process.exit(0); });
+    server.close(async () => { await cache.close(); await db.end(); process.exit(0); });
   }
   process.on('SIGTERM', shutdown);
   process.on('SIGINT', shutdown);

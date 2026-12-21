@@ -4,7 +4,7 @@ Status: preparation in progress; record actual observations below only after run
 
 ## Describe the architecture
 
-Both services use the same frontend and backend images with two replicas each. ECS discovers the backend through Cloud Map; EKS uses a Kubernetes Service. ECS and EKS each use a public ALB restricted to the trusted IP, with lab-only HTTP. Both use one private RDS instance, separate databases and one private Redis instance with separate keys. The services are intentionally single-node, and the VPC uses one NAT gateway.
+Both services use the same frontend and backend images with two replicas each. ECS discovers the backend through Cloud Map; EKS uses a Kubernetes Service. ECS and EKS each use a public ALB restricted to the trusted IP, with lab-only HTTP. Both use one private RDS instance, separate databases and one private Valkey instance with separate keys. The services are intentionally single-node, and the VPC uses one NAT gateway.
 
 ## Prove the application works
 
@@ -28,7 +28,7 @@ Open each platform's ALB address from the trusted connection. Refresh the catalo
 | Cost for test period | Not measured | Not measured |
 | Operational notes | Not recorded | Not recorded |
 
-Include EKS system pods, EKS control-plane charges, ALBs, NAT, network usage, RDS, Redis and storage in cost reporting. Shared data and network costs should be identified and allocated consistently. EKS adds per-pod system overhead and rounds Fargate sizes; compare actual provisioned capacity as well as application requests. AWS billing data can arrive later.
+Include EKS system pods, EKS control-plane charges, ALBs, NAT, network usage, RDS, Valkey and storage in cost reporting. Shared data and network costs should be identified and allocated consistently. EKS adds per-pod system overhead and rounds Fargate sizes; compare actual provisioned capacity as well as application requests. AWS billing data can arrive later.
 
 ## Cleanup
 

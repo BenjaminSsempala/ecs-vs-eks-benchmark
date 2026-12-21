@@ -1,13 +1,13 @@
 # AWS foundation (lab)
 
-This configuration provisions the agreed Ireland-region lab foundation: a VPC in two Availability Zones, one NAT gateway, ECS and EKS Fargate clusters, ECR image repositories, single-node encrypted Redis and a private single-instance PostgreSQL database. The single NAT and data instances are availability limits. It also declares ECS services and a restricted HTTP load balancer. The images and separate ECS/EKS databases must be prepared before those services can become healthy. The EKS ingress controller, EKS deployment, and database seed data require additional setup.
+This configuration provisions the agreed Ireland-region lab foundation: a VPC in two Availability Zones, one NAT gateway, ECS and EKS Fargate clusters, ECR image repositories, single-node encrypted Valkey and a private single-instance PostgreSQL database. The single NAT and data instances are availability limits. It also declares ECS services and a restricted HTTP load balancer. The images and separate ECS/EKS databases must be prepared before those services can become healthy. The EKS ingress controller, EKS deployment, and database seed data require additional setup.
 
 ## Before applying
 
 - Verify the AWS account and region with `aws sts get-caller-identity` and `aws configure get region`.
 - Install Terraform and the AWS CLI. Use credentials with permission to create these resources and IAM roles.
 - Set `trusted_cidr` to the operator's current public IPv4 address with `/32` in an untracked `lab.auto.tfvars`. Only this address can reach the public EKS API; later storefront rules must use the same CIDR. Update it when the address changes.
-- Review `terraform plan` and the estimated running costs. EKS, NAT, RDS, Redis, Fargate and load balancers can incur charges while idle; a single NAT gateway also bills for data processed.
+- Review `terraform plan` and the estimated running costs. EKS, NAT, RDS, Valkey, Fargate and load balancers can incur charges while idle; a single NAT gateway also bills for data processed.
 
 Run `terraform init`, `terraform validate`, `terraform plan`, and `terraform apply`. The state is local and can contain sensitive infrastructure details; never commit or share it. RDS generates and stores its master credential in Secrets Manager. Preserve state through cleanup.
 

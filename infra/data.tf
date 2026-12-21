@@ -41,13 +41,13 @@ resource "aws_db_subnet_group" "lab" {
   subnet_ids = module.vpc.private_subnets
 }
 resource "aws_db_parameter_group" "postgres" {
-  name   = "${var.name}-postgres16"
-  family = "postgres16"
+  name   = "${var.name}-postgres18"
+  family = "postgres18"
 }
 resource "aws_db_instance" "postgres" {
   identifier                  = var.name
   engine                      = "postgres"
-  engine_version              = "16"
+  engine_version              = "18"
   instance_class              = "db.t4g.micro"
   allocated_storage           = 20
   storage_encrypted           = true
@@ -70,8 +70,8 @@ resource "aws_elasticache_subnet_group" "lab" {
 resource "aws_elasticache_replication_group" "redis" {
   replication_group_id       = var.name
   description                = "ShopNow lab cache"
-  engine                     = "redis"
-  engine_version             = "7.1"
+  engine                     = "valkey"
+  engine_version             = "9.2"
   node_type                  = "cache.t4g.micro"
   num_cache_clusters         = 1
   port                       = 6379
