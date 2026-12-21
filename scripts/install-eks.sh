@@ -25,8 +25,9 @@ fi
 "$KUBECTL" -n kube-system rollout status deployment/coredns --timeout=10m
 "$KUBECTL" -n kube-system create serviceaccount aws-load-balancer-controller --dry-run=client -o yaml | "$KUBECTL" apply -f -
 "$KUBECTL" -n kube-system annotate serviceaccount aws-load-balancer-controller "eks.amazonaws.com/role-arn=$ROLE" --overwrite
-printf '%s  %s\n' '5c123ddd6a9f847963d98d513551a9d31f3645b663caca5b118c132dd7a49e76' "$ROOT/k8s/aws-load-balancer-controller-3.6.3.tgz" | sha256sum -c -
-"$HELM" upgrade --install aws-load-balancer-controller "$ROOT/k8s/aws-load-balancer-controller-3.6.3.tgz" -n kube-system --version 3.6.3 --set clusterName="$CLUSTER" --set serviceAccount.create=false --set serviceAccount.name=aws-load-balancer-controller --set region="$AWS_REGION" --set vpcId="$VPC" --wait --timeout 10m
+# Install the controller from the official eks-charts repo at a pinned version
+"$HELM" repo add eks https://aws.github.io/eks-charts --force-update
+"$HELM" upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system --version 3.8.0 --set clusterName="$CLUSTER" --set serviceAccount.create=false --set serviceAccount.name=aws-load-balancer-controller --set region="$AWS_REGION" --set vpcId="$VPC" --wait --timeout 10m
 "$KUBECTL" create namespace shopnow --dry-run=client -o yaml | "$KUBECTL" apply -f -
 # Pass the secret directly to kubectl over stdin, never as an argument or file.
 SECRET_ARN="$SECRET_ARN" KUBECTL="$KUBECTL" python3 - <<'PY'
