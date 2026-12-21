@@ -1,8 +1,8 @@
 output "account_id" { value = data.aws_caller_identity.current.account_id }
 output "region" { value = var.aws_region }
-output "vpc_id" { value = aws_vpc.lab.id }
-output "public_subnet_ids" { value = aws_subnet.public[*].id }
-output "private_subnet_ids" { value = aws_subnet.private[*].id }
+output "vpc_id" { value = module.vpc.vpc_id }
+output "public_subnet_ids" { value = module.vpc.public_subnets }
+output "private_subnet_ids" { value = module.vpc.private_subnets }
 output "ecs_cluster_name" { value = aws_ecs_cluster.lab.name }
 output "ecs_task_security_group_id" { value = aws_security_group.ecs_tasks.id }
 output "eks_cluster_name" { value = aws_eks_cluster.lab.name }

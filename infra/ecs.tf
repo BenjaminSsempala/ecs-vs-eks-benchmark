@@ -2,7 +2,7 @@
 resource "aws_security_group" "ecs_alb" {
   name        = "${var.name}-ecs-alb"
   description = "Lab HTTP from trusted operator"
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = module.vpc.vpc_id
   ingress {
     from_port   = 80
     to_port     = 80
@@ -34,13 +34,13 @@ resource "aws_lb" "ecs" {
   name               = "${var.name}-ecs"
   load_balancer_type = "application"
   security_groups    = [aws_security_group.ecs_alb.id]
-  subnets            = aws_subnet.public[*].id
+  subnets            = module.vpc.public_subnets
 }
 resource "aws_lb_target_group" "frontend" {
   name        = "${var.name}-frontend"
   port        = 8080
   protocol    = "HTTP"
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = module.vpc.vpc_id
   target_type = "ip"
   health_check { path = "/health" }
 }
@@ -55,7 +55,7 @@ resource "aws_lb_listener" "ecs" {
 }
 resource "aws_service_discovery_private_dns_namespace" "ecs" {
   name = "shopnow.internal"
-  vpc  = aws_vpc.lab.id
+  vpc  = module.vpc.vpc_id
 }
 resource "aws_service_discovery_service" "backend" {
   name = "backend"
@@ -134,7 +134,7 @@ resource "aws_ecs_service" "backend" {
   desired_count   = 2
   launch_type     = "FARGATE"
   network_configuration {
-    subnets         = aws_subnet.private[*].id
+    subnets         = module.vpc.private_subnets
     security_groups = [aws_security_group.ecs_tasks.id]
   }
   service_registries { registry_arn = aws_service_discovery_service.backend.arn }
@@ -147,7 +147,7 @@ resource "aws_ecs_service" "frontend" {
   desired_count   = 2
   launch_type     = "FARGATE"
   network_configuration {
-    subnets         = aws_subnet.private[*].id
+    subnets         = module.vpc.private_subnets
     security_groups = [aws_security_group.ecs_tasks.id]
   }
   load_balancer {

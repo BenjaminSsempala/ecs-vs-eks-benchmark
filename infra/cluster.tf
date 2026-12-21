@@ -10,7 +10,7 @@ resource "aws_eks_cluster" "lab" {
   name     = var.name
   role_arn = aws_iam_role.eks.arn
   vpc_config {
-    subnet_ids              = concat(aws_subnet.public[*].id, aws_subnet.private[*].id)
+    subnet_ids              = concat(module.vpc.public_subnets, module.vpc.private_subnets)
     endpoint_private_access = true
     endpoint_public_access  = true
     public_access_cidrs     = [var.trusted_cidr]
@@ -33,7 +33,7 @@ resource "aws_eks_fargate_profile" "system" {
   cluster_name           = aws_eks_cluster.lab.name
   fargate_profile_name   = "system"
   pod_execution_role_arn = aws_iam_role.fargate.arn
-  subnet_ids             = aws_subnet.private[*].id
+  subnet_ids             = module.vpc.private_subnets
   selector { namespace = "kube-system" }
   depends_on = [aws_iam_role_policy_attachment.fargate]
 }
@@ -41,7 +41,7 @@ resource "aws_eks_fargate_profile" "app" {
   cluster_name           = aws_eks_cluster.lab.name
   fargate_profile_name   = "shopnow"
   pod_execution_role_arn = aws_iam_role.fargate.arn
-  subnet_ids             = aws_subnet.private[*].id
+  subnet_ids             = module.vpc.private_subnets
   selector { namespace = "shopnow" }
   depends_on = [aws_iam_role_policy_attachment.fargate, aws_eks_fargate_profile.system]
 }

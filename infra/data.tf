@@ -1,7 +1,7 @@
 resource "aws_security_group" "ecs_tasks" {
   name        = "${var.name}-ecs-tasks"
   description = "ECS tasks for ShopNow"
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = module.vpc.vpc_id
   egress {
     from_port   = 0
     to_port     = 0
@@ -12,7 +12,7 @@ resource "aws_security_group" "ecs_tasks" {
 resource "aws_security_group" "data" {
   name        = "${var.name}-data"
   description = "Postgres and Redis accessible only to lab compute"
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = module.vpc.vpc_id
   ingress {
     description     = "Postgres from ECS and EKS"
     from_port       = 5432
@@ -36,7 +36,7 @@ resource "aws_security_group" "data" {
 }
 resource "aws_db_subnet_group" "lab" {
   name       = var.name
-  subnet_ids = aws_subnet.private[*].id
+  subnet_ids = module.vpc.private_subnets
 }
 resource "aws_db_parameter_group" "postgres" {
   name   = "${var.name}-postgres16"
@@ -63,7 +63,7 @@ resource "aws_db_instance" "postgres" {
 }
 resource "aws_elasticache_subnet_group" "lab" {
   name       = var.name
-  subnet_ids = aws_subnet.private[*].id
+  subnet_ids = module.vpc.private_subnets
 }
 resource "aws_elasticache_replication_group" "redis" {
   replication_group_id       = var.name
