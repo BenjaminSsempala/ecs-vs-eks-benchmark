@@ -28,6 +28,12 @@ test('catalogue reports unavailable dependencies', async () => {
   assert.deepEqual(response.json, { error: 'Catalogue temporarily unavailable' });
 });
 
+test('liveness endpoint does not touch dependencies', async () => {
+  const fail = async () => { throw new Error('should not be called'); };
+  const response = await request({ db: { query: fail }, cache: { ping: fail } }, '/live');
+  assert.equal(response.status, 200);
+});
+
 test('health endpoint checks both dependencies', async () => {
   const db = { query: async () => ({ rows: [] }) };
   const cache = { ping: async () => 'PONG' };

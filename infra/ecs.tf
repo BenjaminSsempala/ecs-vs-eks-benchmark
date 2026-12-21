@@ -160,7 +160,7 @@ module "ecs_backend" {
       ]
       secrets = [{ name = "PGPASSWORD", valueFrom = "${aws_db_instance.postgres.master_user_secret[0].secret_arn}:password::" }]
       healthCheck = merge(local.ecs_health_check, {
-        command = ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+        command = ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000/live', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
       })
       cloudwatch_log_group_retention_in_days = 7
     }

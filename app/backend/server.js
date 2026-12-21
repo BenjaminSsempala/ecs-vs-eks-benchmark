@@ -6,9 +6,11 @@ function createServer({ db, cache }) {
       res.writeHead(status, { 'content-type': 'application/json' });
       res.end(JSON.stringify(body));
     };
-    if (req.method !== 'GET' || !['/health', '/api/products'].includes(req.url)) {
+    if (req.method !== 'GET' || !['/live', '/health', '/api/products'].includes(req.url)) {
       return respond(404, { error: 'Not found' });
     }
+    // Liveness: the process is up; deliberately checks no dependencies
+    if (req.url === '/live') return respond(200, { status: 'alive' });
     try {
       if (req.url === '/health') {
         await db.query('SELECT 1');

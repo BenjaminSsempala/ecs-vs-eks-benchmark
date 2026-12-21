@@ -38,7 +38,7 @@ spec:
             httpGet: {path: /health, port: 3000}
             periodSeconds: 10
           livenessProbe:
-            tcpSocket: {port: 3000}
+            httpGet: {path: /live, port: 3000}
             periodSeconds: 20
 ---
 apiVersion: v1
