@@ -39,6 +39,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 12
+# redis alternative
   valkey:
     image: valkey/valkey:9.2-alpine
     healthcheck:
