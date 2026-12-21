@@ -2,11 +2,11 @@
 set -euo pipefail
 : "${TF:=terraform}"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-output() { "$TF" -chdir="$ROOT/terraform" output -raw "$1"; }
+output() { "$TF" -chdir="$ROOT/infra" output -raw "$1"; }
 REGION=$(output region)
 CLUSTER=$(output ecs_cluster_name)
 SG=$(output ecs_task_security_group_id)
-SUBNETS=$("$TF" -chdir="$ROOT/terraform" output -json private_subnet_ids)
+SUBNETS=$("$TF" -chdir="$ROOT/infra" output -json private_subnet_ids)
 NETWORK=$(jq -nc --argjson subnets "$SUBNETS" --arg sg "$SG" '{awsvpcConfiguration:{subnets:$subnets,securityGroups:[$sg],assignPublicIp:"DISABLED"}}')
 OVERRIDES='{"containerOverrides":[{"name":"backend","command":["node","seed.js"]}]}'
 RESULT=$(aws ecs run-task --region "$REGION" --cluster "$CLUSTER" --launch-type FARGATE --task-definition shopnow-lab-backend --network-configuration "$NETWORK" --overrides "$OVERRIDES" --output json)

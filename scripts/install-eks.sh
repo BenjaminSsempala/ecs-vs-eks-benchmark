@@ -3,7 +3,7 @@ set -euo pipefail
 # Run from the project root after Terraform, image push, and database seeding.
 : "${TF:=terraform}" "${KUBECTL:=kubectl}" "${HELM:=helm}"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-output() { "$TF" -chdir="$ROOT/terraform" output -raw "$1"; }
+output() { "$TF" -chdir="$ROOT/infra" output -raw "$1"; }
 export AWS_REGION=$(output region)
 export KUBECONFIG=${KUBECONFIG:-/tmp/shopnow-kubeconfig}
 CLUSTER=$(output eks_cluster_name)

@@ -32,4 +32,4 @@ Include EKS system pods, EKS control-plane charges, ALBs, NAT, network usage, RD
 
 ## Cleanup
 
-Follow `terraform/README.md`, including deleting EKS ingress before destroying the Terraform resources and deliberately disabling RDS deletion protection. Check the AWS console for leftover billable resources. Local sample volumes can be deleted separately with `docker compose down -v`.
+Follow `infra/README.md`, including deleting EKS ingress before destroying the Terraform resources and deliberately disabling RDS deletion protection. Check the AWS console for leftover billable resources. Local sample volumes can be deleted separately with `docker compose down -v`.
