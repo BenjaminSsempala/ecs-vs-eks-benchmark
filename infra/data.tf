@@ -1,38 +1,40 @@
-resource "aws_security_group" "ecs_tasks" {
-  name        = "${var.name}-ecs-tasks"
-  description = "ECS tasks for ShopNow"
-  vpc_id      = module.vpc.vpc_id
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-}
+# Data tier: Postgres and Redis reachable only from ECS tasks and EKS pods
 resource "aws_security_group" "data" {
   name        = "${var.name}-data"
   description = "Postgres and Redis accessible only to lab compute"
   vpc_id      = module.vpc.vpc_id
-  ingress {
-    description     = "Postgres from ECS and EKS"
-    from_port       = 5432
-    to_port         = 5432
-    protocol        = "tcp"
-    security_groups = [aws_security_group.ecs_tasks.id, module.eks.cluster_primary_security_group_id]
-  }
-  ingress {
-    description     = "Redis from ECS and EKS"
-    from_port       = 6379
-    to_port         = 6379
-    protocol        = "tcp"
-    security_groups = [aws_security_group.ecs_tasks.id, module.eks.cluster_primary_security_group_id]
-  }
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+}
+resource "aws_vpc_security_group_ingress_rule" "postgres_from_ecs" {
+  security_group_id            = aws_security_group.data.id
+  description                  = "Postgres from ECS tasks"
+  referenced_security_group_id = aws_security_group.ecs_tasks.id
+  from_port                    = 5432
+  to_port                      = 5432
+  ip_protocol                  = "tcp"
+}
+resource "aws_vpc_security_group_ingress_rule" "postgres_from_eks" {
+  security_group_id            = aws_security_group.data.id
+  description                  = "Postgres from EKS pods"
+  referenced_security_group_id = module.eks.cluster_primary_security_group_id
+  from_port                    = 5432
+  to_port                      = 5432
+  ip_protocol                  = "tcp"
+}
+resource "aws_vpc_security_group_ingress_rule" "redis_from_ecs" {
+  security_group_id            = aws_security_group.data.id
+  description                  = "Redis from ECS tasks"
+  referenced_security_group_id = aws_security_group.ecs_tasks.id
+  from_port                    = 6379
+  to_port                      = 6379
+  ip_protocol                  = "tcp"
+}
+resource "aws_vpc_security_group_ingress_rule" "redis_from_eks" {
+  security_group_id            = aws_security_group.data.id
+  description                  = "Redis from EKS pods"
+  referenced_security_group_id = module.eks.cluster_primary_security_group_id
+  from_port                    = 6379
+  to_port                      = 6379
+  ip_protocol                  = "tcp"
 }
 resource "aws_db_subnet_group" "lab" {
   name       = var.name

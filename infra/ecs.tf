@@ -11,21 +11,36 @@ resource "aws_security_group" "ecs_alb" {
   name        = "${var.name}-ecs-alb"
   description = "Lab HTTP from trusted operator"
   vpc_id      = module.vpc.vpc_id
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = [var.trusted_cidr]
-  }
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+}
+resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+  security_group_id = aws_security_group.ecs_alb.id
+  description       = "HTTP from the trusted operator IP"
+  cidr_ipv4         = var.trusted_cidr
+  from_port         = 80
+  to_port           = 80
+  ip_protocol       = "tcp"
+}
+resource "aws_vpc_security_group_egress_rule" "alb_all" {
+  security_group_id = aws_security_group.ecs_alb.id
+  description       = "All outbound, to tasks and their health checks"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+# ECS tasks: inbound only from the ALB and from other tasks
+resource "aws_security_group" "ecs_tasks" {
+  name        = "${var.name}-ecs-tasks"
+  description = "ECS tasks for ShopNow"
+  vpc_id      = module.vpc.vpc_id
+}
+resource "aws_vpc_security_group_egress_rule" "tasks_all" {
+  security_group_id = aws_security_group.ecs_tasks.id
+  description       = "All outbound: ECR, logs, Secrets Manager, data tier"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 resource "aws_vpc_security_group_ingress_rule" "frontend" {
   security_group_id            = aws_security_group.ecs_tasks.id
+  description                  = "Frontend from the ECS ALB"
   referenced_security_group_id = aws_security_group.ecs_alb.id
   from_port                    = 8080
   to_port                      = 8080
@@ -33,6 +48,7 @@ resource "aws_vpc_security_group_ingress_rule" "frontend" {
 }
 resource "aws_vpc_security_group_ingress_rule" "backend" {
   security_group_id            = aws_security_group.ecs_tasks.id
+  description                  = "Backend from other ECS tasks"
   referenced_security_group_id = aws_security_group.ecs_tasks.id
   from_port                    = 3000
   to_port                      = 3000
