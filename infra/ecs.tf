@@ -1,3 +1,11 @@
+# ECS cluster with Container Insights metrics
+resource "aws_ecs_cluster" "lab" {
+  name = var.name
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
+}
 # Lab-only HTTP. Access is restricted to the trusted operator IP.
 resource "aws_security_group" "ecs_alb" {
   name        = "${var.name}-ecs-alb"

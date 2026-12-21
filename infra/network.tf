@@ -13,7 +13,6 @@ module "vpc" {
   public_subnets  = ["10.42.0.0/24", "10.42.1.0/24"]
   private_subnets = ["10.42.10.0/24", "10.42.11.0/24"]
 
-  # One NAT gateway keeps lab costs down but is a single-AZ dependency
   enable_nat_gateway = true
   single_nat_gateway = true
 

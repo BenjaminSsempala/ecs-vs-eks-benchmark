@@ -18,14 +18,14 @@ resource "aws_security_group" "data" {
     from_port       = 5432
     to_port         = 5432
     protocol        = "tcp"
-    security_groups = [aws_security_group.ecs_tasks.id, aws_eks_cluster.lab.vpc_config[0].cluster_security_group_id]
+    security_groups = [aws_security_group.ecs_tasks.id, module.eks.cluster_primary_security_group_id]
   }
   ingress {
     description     = "Redis from ECS and EKS"
     from_port       = 6379
     to_port         = 6379
     protocol        = "tcp"
-    security_groups = [aws_security_group.ecs_tasks.id, aws_eks_cluster.lab.vpc_config[0].cluster_security_group_id]
+    security_groups = [aws_security_group.ecs_tasks.id, module.eks.cluster_primary_security_group_id]
   }
   egress {
     from_port   = 0
