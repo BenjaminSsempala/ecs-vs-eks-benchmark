@@ -42,7 +42,7 @@ export TRUSTED_CIDR="YOUR_IP/32"
 scripts/install-eks.sh
 ```
 
-The seed task creates `shopnow_ecs` and `shopnow_eks`, then inserts the products. The EKS script configures CoreDNS, installs the AWS Load Balancer Controller from the pinned chart, fetches the RDS secret directly into a Kubernetes Secret, and applies the manifests. It needs the Terraform outputs and the trusted CIDR. The secret is not written to a local manifest.
+The seed task creates `shopnow_ecs` and `shopnow_eks`, then inserts the products. The EKS script installs the AWS Load Balancer Controller from the pinned chart, fetches the RDS secret directly into a Kubernetes Secret, and applies the manifests. It needs the Terraform outputs and the trusted CIDR. The secret is not written to a local manifest.
 
 Check ECS with `aws ecs describe-services --region eu-west-1 --cluster shopnow-lab --services frontend backend` and EKS with `kubectl -n shopnow get deployments,pods,ingress` (set `KUBECONFIG=/tmp/shopnow-kubeconfig` if using the script's default). Get the ECS URL with `terraform -chdir=infra output -raw ecs_url`. Wait for both ALBs and targets to become healthy, then run the recovery walkthrough in `WALKTHROUGH.md`.
 

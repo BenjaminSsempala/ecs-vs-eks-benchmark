@@ -11,7 +11,7 @@ This configuration provisions the agreed Ireland-region lab foundation: a VPC in
 
 Run `terraform init`, `terraform validate`, `terraform plan`, and `terraform apply`. The state is local and can contain sensitive infrastructure details; never commit or share it. RDS generates and stores its master credential in Secrets Manager. Preserve state through cleanup.
 
-Fargate profiles match `kube-system` and `shopnow`. CoreDNS and the AWS Load Balancer Controller need additional setup; the application and controller are not installed here.
+Fargate profiles match `kube-system` and `shopnow`. CoreDNS is an EKS managed add-on configured for Fargate. The AWS Load Balancer Controller and the application are installed by `scripts/install-eks.sh`, not here.
 
 ## Cleanup
 

@@ -22,6 +22,16 @@ module "eks" {
     system  = { selectors = [{ namespace = "kube-system" }] }
     shopnow = { selectors = [{ namespace = "shopnow" }] }
   }
+
+  # CoreDNS as an EKS managed add-on, configured to run on Fargate
+  addons = {
+    coredns = {
+      addon_version               = "v1.14.7-eksbuild.42"
+      most_recent                 = false
+      resolve_conflicts_on_create = "OVERWRITE"
+      configuration_values        = jsonencode({ computeType = "Fargate" })
+    }
+  }
 }
 
 # IAM role the Load Balancer Controller's service account assumes (IRSA)
