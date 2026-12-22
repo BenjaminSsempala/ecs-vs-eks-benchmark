@@ -35,8 +35,9 @@ done
 if ! curl -s -o /dev/null --max-time 15 https://aws.github.io/eks-charts/index.yaml; then
   TMP=$(mktemp -d)
   gh api 'repos/aws/eks-charts/contents/aws-load-balancer-controller-3.8.0.tgz?ref=gh-pages' -H 'Accept: application/vnd.github.raw' > "$TMP/lbc.tgz"
-  WANT=$(gh api 'repos/aws/eks-charts/contents/index.yaml?ref=gh-pages' -H 'Accept: application/vnd.github.raw' \
-    | awk '/^  aws-load-balancer-controller:/{f=1} f&&/digest:/{d=$2} f&&/version: 3.8.0$/{print d; exit}')
+  # Save the index first: awk exits at the first match, which would SIGPIPE a live pipe under pipefail
+  gh api 'repos/aws/eks-charts/contents/index.yaml?ref=gh-pages' -H 'Accept: application/vnd.github.raw' > "$TMP/index.yaml"
+  WANT=$(awk '/^  aws-load-balancer-controller:/{f=1} f&&/digest:/{d=$2} f&&/version: 3.8.0$/{print d; exit}' "$TMP/index.yaml")
   [[ -n "$WANT" && "$(sha256sum "$TMP/lbc.tgz" | cut -d' ' -f1)" == "$WANT" ]] || { echo "Chart digest mismatch" >&2; exit 1; }
   export LBC_CHART="$TMP/lbc.tgz"
   echo "Helm repo unreachable; using digest-checked chart from GitHub"
